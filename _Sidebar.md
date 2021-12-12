@@ -1,5 +1,5 @@
 [Home](https://github.com/gl326/bard-audio/wiki)
 ***
-Setting Up
+[Setting Up](https://github.com/gl326/bard-audio/wiki/Setting-Up)
 
-Functions
+[Functions Reference](https://github.com/gl326/bard-audio/wiki/Functions-Reference)
