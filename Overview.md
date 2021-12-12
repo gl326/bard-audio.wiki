@@ -1,4 +1,4 @@
-...is a powerful layer of logic and interface that works with **GameMaker Studio 2** to give you greater creative control of the audio in your games. If you are familiar with audio engines like **FMod** or **Wwise**, this is kind of like those, but built directly into your project codebase. It’s made out of Game Maker scripts, objects and rooms.
+The **Bard Audio Engine** is a powerful layer of logic and interface that works with **GameMaker Studio 2** to give you greater creative control of the audio in your games. If you are familiar with audio engines like **FMod** or **Wwise**, this is kind of like those, but built directly into your project codebase. It’s made out of Game Maker scripts, objects and rooms.
 
 There are two main parts to this thing.
 
