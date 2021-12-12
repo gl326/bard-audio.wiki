@@ -83,5 +83,46 @@ Like above, but will return TRUE only if the new beat also started off a new mea
 This returns the length of 1 beat in milliseconds. It can be used to time visual effects; for example, **`draw_circle(x,y,10+(5 * sin(pi * current_time/beatMS())),true)`** would draw a circle that expands and retracts in time with the current background music.
 
 # Containers
-These functions are for playing and managing containers which you've defined in the Audio Editor.
+These functions are for playing and managing containers which you've defined in the Audio Editor. These are probably the function you'll be making the most use of, for playing any conceivable sound in your game.
 ## container_play( containerName)
+Plays the named container. The name should be provided as a string (ie. "music_area_1") and would be the name of a container you previously defined in the Audio Editor. This returns an integer ID for the sound you just played, which you can use to manipulate the playing audio instance.
+
+**If the container is a 3D sound, it will only play as a 3D-positioned sound if the playing object has objSpatialObject as a parent.** 3D audio in this system is always associated with a playing object. It will always be positioned at, and move along with, the original playing object, so that for ex. if you have 2 enemy characters on screen who are both moving around and screaming constantly, you will hear each of their individual screams moving with the character as they move around.
+
+## container_play_position( containerName, _x, _y, _z = 0)
+Like above, but this creates a new object called objLocationSound which holds the playing audio. This returns the instance id of the newly created objLocationSound so that you can move the object to reposition the sound if you so please. objLocationSound objects are destroyed in bard_audio_update() if and when their associated container stops playing.
+
+## container_play_instance(containerName, playID)
+Nearly identical to container_play(), but it will only play the container if the provided playID is not -1. The intended use is as a shorthand for checking every frame if a sound needs to played, ie. in the Step Event of a scrollbar you might say `if (dragging){ dragging_sound_id = container_play_instance("drag_sfx",dragging_sound_id);}`. This would ensure that a dragging sound starts playing anytime the object is in the dragging state. This is a very pedantic alternate function to exist, but I like to use it a lot, so I thought you would too.
+
+## container_play_note(containerName, noteID)
+This plays the named container, pitched to a musical note using the integer noteID input, based on the current music key set by [set_music_key()](https://github.com/gl326/bard-audio/wiki/Functions-Reference#set_music_keykey_name). 0 is the "root" note, 1 is the next one up, etc. So if the key is set to C major and you want to play note 0, that's a C. **This function assumes that the source sound file is pitched to be a C note**, and simply re-pitches it to match the provided key/note.
+
+You can also supply a fractional value for the noteID and it will give you its best approximation of what that is using the nearest adjacent integer pitches (we used this to create a theremin instrument in Chicory). 
+
+## container_stop(containerName, playID = -1)
+Stops the playing container. If any stopping effects have been defined in the Audio Editor, those will be respected, ie. the sound might delay for a moment before stopping, fade out, or play a tail sound. However, at the exact moment container_stop() is called, the container will from then on be treated as if it is NOT playing by **container_is_playing()**. If a playID is supplied, only that playing instance of the container will stop.
+
+## container_stop(containerName, playID)
+If the playID is something other than -1, that instance of the container will be stopped. The function always returns -1. This is meant to be used in conjunction with **container_play_instance()**. For example, on a scrollbar object, you could say in its step event `if (!dragging){dragging_sound = container_stop_instance("drag_sfx",dragging_sound);}` and this would ensure that when the scroll bar is not being dragged, any associated dragging sounds it might be playing are also stopped.
+
+## container_stop_hard(containerName)
+This stops the named container, ignoring any stop effects. The container then immediately clears itself from memory. Note that if the container has any component sounds which are not looping, **this will allow those sounds to play out.** Non-looping sounds CAN be cut off by using container_stop(), bu the purpose of this function is mostly to free up the memory. (I never used it, idk).
+
+## container_stop_all()
+Stops all playing containers with a container_stop_hard().
+
+## container_is_playing(containerName)
+Returns TRUE if the named container is currently playing and FALSE if not. If the container has been stopped with container_stop() but is still playing some residual audio effects, this will return FALSE so as to correctly feedback that the container "has been stopped." This will also return FALSE if the container is paused, or doesn't exist at all.
+
+## container_is_running(containerName)
+Exactly like container_is_playing(), but will also return TRUE even if the container is paused, indicating that it currently is running in some form even if it is not currently emitting audio.
+
+## container_pause(containerName)
+Pauses the named container and prevents updates until further notice.
+
+## container_unpause(containerName)
+Unpauses the named container.
+
+## container_pitch_note(container,noteID,playID=-1)
+Updates an already-playing container to set its pitch to the given noteID, as if it were played with container_play_note(). If a playID other than 01 is provided, it will update only that specific playing instance of the container.
