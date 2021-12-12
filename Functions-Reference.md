@@ -1,3 +1,10 @@
+1. [System](https://github.com/gl326/bard-audio/wiki/Functions-Reference#system)
+2. [Audio State](https://github.com/gl326/bard-audio/wiki/Functions-Reference#audio-state)
+3. [Music Events](https://github.com/gl326/bard-audio/wiki/Functions-Reference#music-events)
+4. [Containers](https://github.com/gl326/bard-audio/wiki/Functions-Reference#containers)
+5. [Parameters](https://github.com/gl326/bard-audio/wiki/Functions-Reference#parameters)
+6. [Busses](https://github.com/gl326/bard-audio/wiki/Functions-Reference#busses)
+
 # System
 These functions are the absolute basic standard ones that would be used in any project to hook the system into the flow of your game.
 
@@ -69,7 +76,7 @@ Like above, but will return TRUE on half-beats as well as on the beats themselve
 Like above, but will return TRUE only if the new beat also started off a new measure. Measures are counted based on how many beats per measure you set for he playing container in the Audio Editor. A typical 4/4 song will have a new "measure event" every 4 beats, whereas a 3/4 walts would be on every 3 beats, a 6/4 punk jam would be on every 6 beats, etc...
 
 ## beatMS()
-This returns the length of 1 beat in milliseconds. It can be used to time visual effects; for example, **draw_circle(x,y,10+(5*sin(pi*current_time/beatMS())),true)** would draw a circle that expands and retracts in time with the current background music.
+This returns the length of 1 beat in milliseconds. It can be used to time visual effects; for example, **`draw_circle(x,y,10+(5 * sin(pi * current_time/beatMS())),true)`** would draw a circle that expands and retracts in time with the current background music.
 
 # Containers
 These functions are for playing and managing containers which you've defined in the Audio Editor.
