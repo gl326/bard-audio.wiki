@@ -62,7 +62,7 @@ Returns the BPM of the currently playing song. This also factors in the current 
 This sets the playtime of the currently playing music to the provided time in seconds. This simply sets the playtime on the audio asset itself, so if you are playing a looping song that had a head intro, this won't revert the song back into its head.
 
 ## music_align()
-This goes through all the audio layers in the currently playing song and sets them all to be at the same play position if they are sufficiently out of sync. This is a hack to correct music layers which can drift out of sync after a very long time. At one point Game Maker implemented audio_sync_groups to correct issues with this, but sync_groups have had their own issues int he past so by default we don't make use of them. If you are experiencing audio drift, you can try running this function every few minutes to correct it.
+Runs a container_align() on the currently playing music, correcting any desyncs in the music.
 
 ## ambience_set(_container_name,_tier=0,fadeOutTime=4)
 This works just like [music_set()](https://github.com/gl326/bard-audio/wiki/Functions-Reference/_edit#music_set_container_name-tier0-fadeouttime2-playbackgap0-leaveoldpausedfalse) but for ambience instead. There are fewer interfaces for getting ambience data since you generally don't do a lot of effects with ambience. 
@@ -112,17 +112,23 @@ This stops the named container, ignoring any stop effects. The container then im
 ## container_stop_all()
 Stops all playing containers with a container_stop_hard().
 
-## container_is_playing(containerName)
-Returns TRUE if the named container is currently playing and FALSE if not. If the container has been stopped with container_stop() but is still playing some residual audio effects, this will return FALSE so as to correctly feedback that the container "has been stopped." This will also return FALSE if the container is paused, or doesn't exist at all.
-
-## container_is_running(containerName)
-Exactly like container_is_playing(), but will also return TRUE even if the container is paused, indicating that it currently is running in some form even if it is not currently emitting audio.
-
 ## container_pause(containerName)
 Pauses the named container and prevents updates until further notice.
 
 ## container_unpause(containerName)
 Unpauses the named container.
 
+## container_is_paused(containerName)
+Returns TRUE if the named container exists and is paused, else FALSE.
+
+## container_is_playing(containerName)
+Returns TRUE if the named container is currently playing and FALSE if not. If the container has been stopped with container_stop() but is still playing some residual audio effects, this will return FALSE so as to correctly feedback that the container "has been stopped." This will also return FALSE if the container is paused, or doesn't exist at all.
+
+## container_is_running(containerName)
+Exactly like container_is_playing(), but will also return TRUE even if the container is paused, indicating that it currently is running in some form even if it is not currently emitting audio.
+
 ## container_pitch_note(container,noteID,playID=-1)
 Updates an already-playing container to set its pitch to the given noteID, as if it were played with container_play_note(). If a playID other than 01 is provided, it will update only that specific playing instance of the container.
+
+## container_align_time(container)
+This goes through all the audio layers in the named container and sets them all to be at the same play position if they are sufficiently out of sync. This is a hack to correct music layers which can drift out of sync after a very long time. At one point Game Maker implemented audio_sync_groups to correct issues with this, but sync_groups have had their own issues int he past so by default we don't make use of them. If you are experiencing audio drift, you can try running this function every few minutes to correct it.
