@@ -1,4 +1,8 @@
 1. [System](https://github.com/gl326/bard-audio/wiki/Functions-Reference#system)
+> * [bard_audio_update()](https://github.com/gl326/bard-audio/wiki/Functions-Reference#bard_audio_update)
+> * [bard_audio_clear()](https://github.com/gl326/bard-audio/wiki/Functions-Reference#bard_audio_clear)
+> * [bard_audio_listener_update(_x,_y,_z = 0,_view_zoom_scale=1)](https://github.com/gl326/bard-audio/wiki/Functions-Reference#bard_audio_listener_update_x_y_z--0_view_zoom_scale1)
+> * [bard_audio_debug_gui()](https://github.com/gl326/bard-audio/wiki/Functions-Reference#bard_audio_debug_gui)
 2. [Music/Ambience State](https://github.com/gl326/bard-audio/wiki/Functions-Reference#musicambience-state)
 3. [Music Events](https://github.com/gl326/bard-audio/wiki/Functions-Reference#music-events)
 4. [Containers](https://github.com/gl326/bard-audio/wiki/Functions-Reference#containers)
