@@ -1,5 +1,5 @@
 1. [System](https://github.com/gl326/bard-audio/wiki/Functions-Reference#system)
-2. [Audio State](https://github.com/gl326/bard-audio/wiki/Functions-Reference#audio-state)
+2. [Music/Ambience State](https://github.com/gl326/bard-audio/wiki/Functions-Reference#musicambience-state)
 3. [Music Events](https://github.com/gl326/bard-audio/wiki/Functions-Reference#music-events)
 4. [Containers](https://github.com/gl326/bard-audio/wiki/Functions-Reference#containers)
 5. [Parameters](https://github.com/gl326/bard-audio/wiki/Functions-Reference#parameters)
@@ -19,19 +19,19 @@ This updates the position of the audio listener to the specified x,y,(z) locatio
 
 In the script **bard_audio_system** you'll find a global variable definition for **global.listener_distance** among other values - this is the default distance the listener is positioned away from the screen. The further it is, the less sounds will appear to pan left and right of the listener. Audio sounds most natural when the listener position reflects where the actual player's head is relative to the game screen. The _view_zoom_scale input scales this distance, such that if your game camera is zoomed in (thus scaling the view by some amount less than 1), the listener will be placed closer to the screen, making audio sound louder and closer. Or if the view is zoomed out (thus scaling the view by some amount greater than 1), the listener will be farther and audio will be quieter and more distant.
 
-## set_music_key(key_name)
-This lets you set the current musical key to one you defined in the **bard_audio_system_music_keys** script. The current music key only really matters if you use **container_play_note()**.
-
 ## bard_audio_debug_gui()
 Run this in a Draw GUI event to display information on the state of the audio system including currently playing sounds, their input volumes, emitter positions, beat timing, etc.
 
-# Audio State
+# Music/Ambience State
 These functions are for playing, getting data from, and updating global audio state and sounds, ie. music and ambiences. You do not need to use these if you would rather have your music and ambience state controlled your own way. They are essentially just interfaces for **class_audio_playstack()** instances called **global.music_system** and **global.ambience_system**. For the audio assets themselves you will need to provide string names of containers which you previously defined in the Audio Editor.
 
 ## music_set(_container_name, tier=0, fadeOutTime=2, playbackGap=0, leaveOldPaused=false)
 This sets the currently playing background music to the specified container. The "tier" can be any integer value 0 or greater (generally 0 - 3). In place of the container name, you can say **0** to mean "silent" or **-1** to mean "empty/no instruction." 
 
 By assigning music a higher "tier," it will remember music playing on a lower tier and be able to return to it later. For example, if you are exploring an overworld area with its own background music on tier 0, you could enter combat and begin playing battle music on tier 1. Then when combat is over, set the tier 1 music to -1, thus allowing the overworld music to resume. If you want to enter a cutscene that is temporarily silent, you could set the tier 1 music to 0, and then -1 when you want the regular music to resume. Playing a non-looping container on a higher tier will also automatically resume the lower-tier music when the higher-tier song ends, like if you want to play a short jingle for finding an item.
+
+## set_music_key(key_name)
+This lets you set the current musical key to one you defined in the **bard_audio_system_music_keys** script. The current music key only really matters if you use **container_play_note()**.
 
 ## music_playing()
 Return the string name of the container that is currently playing from the music system. It will return 0 if it is currently set to be silent, or -1 if there is no instruction found.
