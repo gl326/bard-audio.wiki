@@ -83,7 +83,7 @@ Like above, but will return TRUE only if the new beat also started off a new mea
 This returns the length of 1 beat in milliseconds. It can be used to time visual effects; for example, **`draw_circle(x,y,10+(5 * sin(pi * current_time/beatMS())),true)`** would draw a circle that expands and retracts in time with the current background music.
 
 # Containers
-These functions are for playing and managing containers which you've defined in the Audio Editor. These are probably the function you'll be making the most use of, for playing any conceivable sound in your game.
+These functions are for playing and managing containers which you've defined in the Audio Editor. These are probably the functions you'll be making the most use of, for playing any conceivable sound in your game.
 ## container_play( containerName)
 Plays the named container. The name should be provided as a string (ie. "music_area_1") and would be the name of a container you previously defined in the Audio Editor. This returns an integer ID for the sound you just played, which you can use to manipulate the playing audio instance.
 
