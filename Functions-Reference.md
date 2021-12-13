@@ -151,11 +151,10 @@ This goes through all the audio layers in the named container and sets them all 
 Sets the volume of the container. Volume is generally a number from 0-1, 1 being (full volume) and 0 being (fully silent). It is not possible to make an audio asset louder than whatever its imported gain is, but if the container is turned down by being on an audio bus, then you could turn it back up by setting its volume to some value over 1. This function and the following ones generally exist fr creating fade effects and shouldn't really be used for mixing audio or adjusting it based on user settings, because this ignores the audio's relationship to other sounds in the mix.
 
 ## `container_fade(container,newVolume,time=2,curve=1)`
-Fades the names container to the new volume (generally 0-1) over an amount of time. "Curve" can generally be left at 1. 
-(Or, it can be set to any value 0 - 10 to apply a power function to the fade change (ie. a curve of 1 is linear, whereas a curve of 3 will start changing slowly and then rush to the final volume). You can also provide the special script QuadInOut to make it a nicer curve. but for fades this really doesnt matter usually).
+Fades the names container to the new volume (generally 0-1) over an amount of time. This creates a temporary audio_tween, and [you can learn more about their curve values here](https://github.com/gl326/bard-audio/wiki/class_audio_tween#curve).
 
 ## `container_fadeout(container,time,curve)`
-This fades the container to 0 volume and then calls stop() on it once it reaches 0 volume. 
+This fades the container to 0 volume and then calls stop() on it once it reaches 0 volume. This creates a temporary audio_tween, and [you can learn more about their curve values here](https://github.com/gl326/bard-audio/wiki/class_audio_tween#curve).
 
 ## `container_persistent(container)`
 This returns TRUE if the named container is set to be persistent, else FALSE. Persistent containers will be ignored by bard_audio_clear() by default so that they can play across multiple screens/scenes/levels/etc.
@@ -178,3 +177,21 @@ This function begins an asynchronous process, and will unload audio groups/exter
 
 ## `container_is_loaded(container,recursive = true)`
 Returns FALSE if any audio assets inside the container need to be loaded, otherwise it returns TRUE. If recursive is set to true (by default, it is) then all assets in all child containers are also checked. 
+
+# Parameters
+These functions can be used to update audio parameters during gameplay. Audio parameters would have been previously defined in the Audio Editor. After any parameter changes state, any attached containers will update their sounds during the next bard_audio_update().
+
+## `audio_param_set(parameter, value)`
+Sets the named parameter to the new value. The value is clamped between 0 and 100.
+
+## `audio_param_set_unique(parameter, value, container_name, playID)`
+This updates the named parameter, but ONLY for the named container and playID. The playID would have been the return value from a previous container_play() event. The value is clamped between 0 and 100. You can use this to have multiple instances of the same sound be in different states. 
+
+## `audio_param_state(parameter, value)`
+Returns the current global value assigned to the named parameter. It will be between 0 and 100.
+
+## `audio_param_unique_get(parameter, container_name, playID)`
+Returns the current unique state (0 - 100) for the parameter for the given container and playID, as previously set by audio_param_set_unique(). If there is no such unique state, this will return `undefined`.
+
+## `audio_param_tween(parameter, tweenTo, timeInSeconds=1, curve=1)`
+This 'animates' the named parameter's value to the new value over a set amount of time, in seconds. This creates a temporary audio_tween, and [you can learn more about their curve values here](https://github.com/gl326/bard-audio/wiki/class_audio_tween#curve).
