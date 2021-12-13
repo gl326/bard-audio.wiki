@@ -89,7 +89,7 @@ Plays the named container. The name should be provided as a string (ie. "music_a
 
 **If the container is a 3D sound, it will only play as a 3D-positioned sound if the playing object has objSpatialObject as a parent.** 3D audio in this system is always associated with a playing object. It will always be positioned at, and move along with, the original playing object, so that for ex. if you have 2 enemy characters on screen who are both moving around and screaming constantly, you will hear each of their individual screams moving with the character as they move around.
 
-If you attempt to play a container whose assets are not loaded into memory (because they're external, or in an audio group) the play will fail. IF the assets in question are external assets, it will automatically submit them into the loading queue with a container_load(). But sounds in Audio Groups will NOT check or automatically load their groups, for the sake of speed. It's best to load your audio assets in with a container_load() first.
+If you attempt to play a container whose assets are not loaded into memory (because they're external, or in an audio group) the play will fail, and it will begin loading the assets in the background. For consistent behavior, it's best to load your audio assets in with a container_load() first.
 
 ## `container_play_position( containerName, _x, _y, _z = 0)`
 Like above, but this creates a new object called objLocationSound which holds the playing audio. This returns the instance id of the newly created objLocationSound so that you can move the object to reposition the sound if you so please. objLocationSound objects are destroyed in bard_audio_update() if and when their associated container stops playing.
