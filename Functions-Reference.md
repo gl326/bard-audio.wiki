@@ -18,10 +18,16 @@ This should generally be run _once per frame_, i.e. in the Step event of a globa
 ## `bard_audio_clear(clearPersistent = false)`
 This should generally be run in a Room End event or equivalent "Level End" event in your game. This cleans up audio players, ends their associated sounds, and frees up the associated memory. Audio that is marked "persistent" like music or background ambience will continue to play unless you explicitly set the clearPersistent flag to TRUE ie. with **bard_audio_clear(true);**
 
+## `bard_audio_load_event()`
+This function should be added to the Asynchronous Save/Load event in any global object. This allows the system to queue and process audio that needs to load in from audio groups or external files.
+
 ## `bard_audio_listener_update(_x,_y,_z = 0,_view_zoom_scale=1)`
 This updates the position of the audio listener to the specified x,y,(z) location. "Where" audio seems to be coming from will based on the spatial relationship between this "listener" position and the 3D position of playing sounds. Generally speaking, you'll want to run this function every frame and simply place the listener at the center of the camera view.
 
 In the script **bard_audio_system** you'll find a global variable definition for **global.listener_distance** among other values - this is the default distance the listener is positioned away from the screen. The further it is, the less sounds will appear to pan left and right of the listener. Audio sounds most natural when the listener position reflects where the actual player's head is relative to the game screen. The _view_zoom_scale input scales this distance, such that if your game camera is zoomed in (thus scaling the view by some amount less than 1), the listener will be placed closer to the screen, making audio sound louder and closer. Or if the view is zoomed out (thus scaling the view by some amount greater than 1), the listener will be farther and audio will be quieter and more distant.
+
+## `bard_audio_isloading()`
+This returns how many items are currently in the loading queue. If nothing is currently loading then it will return 0. You can use this to display loading graphics or delay entering a new area until audio loading is complete.
 
 ## `bard_audio_debug_gui()`
 Run this in a Draw GUI event to display information on the state of the audio system including currently playing sounds, their input volumes, emitter positions, beat timing, etc.
@@ -169,3 +175,6 @@ This function begins an asynchronous process, and will load audio groups/externa
 Unloads all audio assets associated with the named container out of memory. It works recursively, so if you have child containers inside the named container, their assets will also be unloaded. If the audio assets are Game Maker audio assets in the "default" audio group, they will not unload. 
 
 This function begins an asynchronous process, and will unload audio groups/external files/etc.  one by one in the order they are encountered when crawling through the container contents. These processes share a queue with the loading processes, such that only 1 asynchronous process is in flight at a time. You can check the status of this process with `bard_audio_isloading()`.
+
+## `container_is_loaded(container,recursive = true)`
+Returns FALSE if any audio assets inside the container need to be loaded, otherwise it returns TRUE. If recursive is set to true (by default, it is) then all assets in all child containers are also checked. 
