@@ -195,3 +195,21 @@ Returns the current unique state (0 - 100) for the parameter for the given conta
 
 ## `audio_param_tween(parameter, tweenTo, timeInSeconds=1, curve=1)`
 This 'animates' the named parameter's value to the new value over a set amount of time, in seconds. This creates a temporary audio_tween, and [you can learn more about their curve values here](https://github.com/gl326/bard-audio/wiki/class_audio_tween#curve).
+
+# Busses
+These functions are for getting and changing the volume of busses during gameplay. Busses can be defined in the Audio Editor.
+
+## `bus_gain(bus_name)`
+Returns the current gain setting of the named bus. This value will generally range from 0 (full volume) to -1 (fully turned off). Note that this is not necessarily what the 'effective' gain of this bus is when audio is played from it, since busses inherit the volume of parent busses. 
+
+## `bus_set_gain(bus_name, value)`
+Sets the gain of the bus. This value will generally range from 0 (full volume) to -1 (fully turned off). Any attached containers will update their volume accordingly in the following `bard_audio_update()` event.
+
+## `bus_fade(bus_name, fadeToNegativeOneToZero=-1, fadeTimeInSeconds=1, curve=1)`
+This 'animates' the named bus's gain value to the new value over a set amount of time, in seconds. This creates a temporary audio_tween, and [you can learn more about their curve values here](https://github.com/gl326/bard-audio/wiki/class_audio_tween#curve).
+
+## `bus_reset(bus_name)`
+This resets the named bus to its default gain value. Ie, if music is typically slightly turned down, but you temporarily muted it, this would be a way to return it to its default state.
+
+## `bus_reset_all()`
+Resets all busses to their default values. This is slightly inefficient since it recalculates the active volume on every bus. This function exists mainly for debug purposes / entering the audio editor.
