@@ -89,6 +89,8 @@ Plays the named container. The name should be provided as a string (ie. "music_a
 
 **If the container is a 3D sound, it will only play as a 3D-positioned sound if the playing object has objSpatialObject as a parent.** 3D audio in this system is always associated with a playing object. It will always be positioned at, and move along with, the original playing object, so that for ex. if you have 2 enemy characters on screen who are both moving around and screaming constantly, you will hear each of their individual screams moving with the character as they move around.
 
+If you attempt to play a container whose assets are not loaded into memory (because they're external, or in an audio group) the play will fail and instead the game will queue that audio to load in. It's best to load your audio assets in with a container_load() first.
+
 ## container_play_position( containerName, _x, _y, _z = 0)
 Like above, but this creates a new object called objLocationSound which holds the playing audio. This returns the instance id of the newly created objLocationSound so that you can move the object to reposition the sound if you so please. objLocationSound objects are destroyed in bard_audio_update() if and when their associated container stops playing.
 
@@ -130,5 +132,40 @@ Exactly like container_is_playing(), but will also return TRUE even if the conta
 ## container_pitch_note(container,noteID,playID=-1)
 Updates an already-playing container to set its pitch to the given noteID, as if it were played with container_play_note(). If a playID other than 01 is provided, it will update only that specific playing instance of the container.
 
+##container_get_time(container)
+Gets the current playtime for the first audio instance in the container, in seconds.
+
+##container_set_time(container,timeInSeconds)
+Sets the current playtime for all audio instance in the named container to the provided time. This simply sets the tracking position for the audio assets themselves, so if the container is part of a sequence or is a looping music sound that had an into head item, this will not revert its state or go back to a previous sound.
+
 ## container_align_time(container)
 This goes through all the audio layers in the named container and sets them all to be at the same play position if they are sufficiently out of sync. This is a hack to correct music layers which can drift out of sync after a very long time. At one point Game Maker implemented audio_sync_groups to correct issues with this, but sync_groups have had their own issues int he past so by default we don't make use of them. If you are experiencing audio drift, you can try running this function every few minutes to correct it.
+
+## container_set_volume(container,volume)
+Sets the volume of the container. Volume is generally a number from 0-1, 1 being (full volume) and 0 being (fully silent). It is not possible to make an audio asset louder than whatever its imported gain is, but if the container is turned down by being on an audio bus, then you could turn it back up by setting its volume to some value over 1. This function and the following ones generally exist fr creating fade effects and shouldn't really be used for mixing audio or adjusting it based on user settings, because this ignores the audio's relationship to other sounds in the mix.
+
+## container_fade(container,newVolume,time=2,curve=1)
+Fades the names container to the new volume (generally 0-1) over an amount of time. "Curve" can generally be left at 1. 
+(Or, it can be set to any value 0 - 10 to apply a power function to the fade change (ie. a curve of 1 is linear, whereas a curve of 3 will start changing slowly and then rush to the final volume). You can also provide the special script QuadInOut to make it a nicer curve. but for fades this really doesnt matter usually).
+
+## container_fadeout(container,time,curve)
+This fades the container to 0 volume and then calls stop() on it once it reaches 0 volume. 
+
+## container_persistent(container)
+This returns TRUE if the named container is set to be persistent, else FALSE. Persistent containers will be ignored by bard_audio_clear() by default so that they can play across multiple screens/scenes/levels/etc.
+
+## container_set_persistent(container,trueorfalse)
+Sets the named container to be persistent (TRUE) or not (FALSE).
+
+## container_reset(container)
+Resets all stored data ont he saved container, so that the next time it is played it is as if it has not been played before. This is useful to, for example, set a Sequence back to its first sound, or reshuffle a random choice container.
+
+## container_load(container)
+Loads all audio assets associated with the named container into memory. It works recursively, so if you have child containers inside the named container, their assets will also be loaded. Note that Game Maker audio assets are always loaded into memory by default. The might not be loaded into memory only if they are in an Audio Group, or if they are external files. 
+
+This function begins an asynchronous process, and will load audio groups/external files/etc. into memory one by one in the order they are encountered when crawling through the container contents. You can check the status of this process with bard_audio_isloading().
+
+## container_unload(container)
+Unloads all audio assets associated with the named container out of memory. It works recursively, so if you have child containers inside the named container, their assets will also be unloaded. If the audio assets are Game Maker audio assets in the "default" audio group, they will not unload. 
+
+This function begins an asynchronous process, and will unload audio groups/external files/etc.  one by one in the order they are encountered when crawling through the container contents. These processes share a queue with the loading processes, such that only 1 asynchronous process is in flight at a time. You can check the status of this process with bard_audio_isloading().
