@@ -2,6 +2,8 @@
 
 When a parameter updates, all currently playing containers and attributes attached to that parameter will update. 
 
+[[/images/parameters.png]]
+
 * **New Param** lets you name and add a new parameter. 
 
 * **DELETE+CLICK** will let you delete a parameter. ...I think. We didn’t use that feature much. 
