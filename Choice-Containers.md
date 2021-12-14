@@ -1,7 +1,10 @@
-[[/images/container-choice.png]]
 
 Choice containers **play one item at a time.** By default, when you play a choice container, it picks one of its contents at random and plays it. 
-> Actually, what it does is it shuffles the order of its contents, and then plays them in order one at a time, shuffling them when it gets to the end. This way it makes sure that no given sound ever plays twice in a row, hiding repetition. If you have just one item inside it, it’s basically the same as playing a single sound with audio_play_sound().
+> Actually, what it does is it shuffles the order of its contents, and then plays them in order one at a time, shuffling them when it gets to the end. This way it makes sure that no given sound ever plays twice in a row, hiding repetition. 
+
+If you have just one item inside it, it’s basically the same as playing a single sound with audio_play_sound().
+
+[[/images/container-choice.png]]
 
 * **SEQUENCE:** when enabled, this container doesn’t shuffle the order of its elements. This is useful if you want to play one container over and over again, but each time it plays a more intense sound, or plays the next note in a musical sequence. In Wandersong sometimes we would set it up so that your footstep sounds played a sequence, so that it felt like there was a musical pattern in your footsteps.
 
