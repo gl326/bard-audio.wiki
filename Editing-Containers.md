@@ -14,6 +14,7 @@ The large panel in the center displays the contents of the container. If the con
 ***
 
 Here are all the other key fields, from top to bottom, left to right:
+* **Left/Right Arrows:** Browse previously edited sound/container you had open for editing, like the "Back/Forward" buttons in a web browser.
 * **BUS:** Type in the name of a bus to assign the container to that bus. If the name is a valid bus, a checkmark appears. Busses are created in the “bus” tab, and basically they’re a way to group sounds up for mixing. For example, you might want to group all your “sfx” into one bus, and all of your “ambiance” into a different bus, and then define broadly that ambiances are turned down a bit and sounds are turned up a bit. There’s a hierarchy to it, so “sfx” can have sub-busses like “footsteps” and “voices” and “UI,” and if you make changes to the parent “sfx” bus everything on the child busses will update accordingly. This is getting a bit long. Talk to me in the “bus” section.
 
 * **Set children:** This sets the “bus” of every child container and audio asset to match the current one, recursively. So you can make a big parent folder called “ambiances,” and put all of your ambiance containers inside that folder, and then in the audio editor go to the “ambiances” folder and set that container to “ambiance” and hit this button and then all of the ambiances will be on the same bus. Woot!
