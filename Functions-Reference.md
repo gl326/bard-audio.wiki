@@ -151,10 +151,10 @@ This goes through all the audio layers in the named container and sets them all 
 Sets the volume of the container. Volume is generally a number from 0-1, 1 being (full volume) and 0 being (fully silent). It is not possible to make an audio asset louder than whatever its imported gain is, but if the container is turned down by being on an audio bus, then you could turn it back up by setting its volume to some value over 1. This function and the following ones generally exist fr creating fade effects and shouldn't really be used for mixing audio or adjusting it based on user settings, because this ignores the audio's relationship to other sounds in the mix.
 
 ## `container_fade(container,newVolume,time=2,curve=1)`
-Fades the names container to the new volume (generally 0-1) over an amount of time. This creates a temporary audio_tween, and [you can learn more about their curve values here](https://github.com/gl326/bard-audio/wiki/class_audio_tween#curve).
+Fades the names container to the new volume (generally 0-1) over an amount of time. This creates a temporary audio_tween, and [you can learn more about their curve values here](https://github.com/gl326/bard-audio/wiki/class_audio_tween#about-curve).
 
 ## `container_fadeout(container,time,curve)`
-This fades the container to 0 volume and then calls stop() on it once it reaches 0 volume. This creates a temporary audio_tween, and [you can learn more about their curve values here](https://github.com/gl326/bard-audio/wiki/class_audio_tween#curve).
+This fades the container to 0 volume and then calls stop() on it once it reaches 0 volume. This creates a temporary audio_tween, and [you can learn more about their curve values here](https://github.com/gl326/bard-audio/wiki/class_audio_tween#about-curve).
 
 ## `container_persistent(container)`
 This returns TRUE if the named container is set to be persistent, else FALSE. Persistent containers will be ignored by bard_audio_clear() by default so that they can play across multiple screens/scenes/levels/etc.
@@ -194,7 +194,7 @@ Returns the current global value assigned to the named parameter. It will be bet
 Returns the current unique state (0 - 100) for the parameter for the given container and playID, as previously set by audio_param_set_unique(). If there is no such unique state, this will return `undefined`.
 
 ## `audio_param_tween(parameter, tweenTo, timeInSeconds=1, curve=1)`
-This 'animates' the named parameter's value to the new value over a set amount of time, in seconds. This creates a temporary audio_tween, and [you can learn more about their curve values here](https://github.com/gl326/bard-audio/wiki/class_audio_tween#curve).
+This 'animates' the named parameter's value to the new value over a set amount of time, in seconds. This creates a temporary audio_tween, and [you can learn more about their curve values here](https://github.com/gl326/bard-audio/wiki/class_audio_tween#about-curve).
 
 # Busses
 These functions are for getting and changing the volume of busses during gameplay. Busses can be defined in the Audio Editor.
@@ -206,7 +206,7 @@ Returns the current gain setting of the named bus. This value will generally ran
 Sets the gain of the bus. This value will generally range from 0 (full volume) to -1 (fully turned off). Any attached containers will update their volume accordingly in the following `bard_audio_update()` event.
 
 ## `bus_fade(bus_name, fadeToNegativeOneToZero=-1, fadeTimeInSeconds=1, curve=1)`
-This 'animates' the named bus's gain value to the new value over a set amount of time, in seconds. This creates a temporary audio_tween, and [you can learn more about their curve values here](https://github.com/gl326/bard-audio/wiki/class_audio_tween#curve).
+This 'animates' the named bus's gain value to the new value over a set amount of time, in seconds. This creates a temporary audio_tween, and [you can learn more about their curve values here](https://github.com/gl326/bard-audio/wiki/class_audio_tween#about-curve).
 
 ## `bus_reset(bus_name)`
 This resets the named bus to its default gain value. Ie, if music is typically slightly turned down, but you temporarily muted it, this would be a way to return it to its default state.
