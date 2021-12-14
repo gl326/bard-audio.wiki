@@ -26,7 +26,7 @@ This pauses the tween until it is unpaused later. If you provide a number 0 or g
 ## `.unpause()`
 This unpauses the tween.
 
-## .on_update(func)
+## `.on_update(func)`
 This allows you to provide a function--scoped to the calling instance--which runs each time the tween updates. So for example, you could say:
 
 `audio_tween("x", room_width+100, 2).on_update(function(){if x>room_width/2{sprite_index = sprScreamingMan; }})`
