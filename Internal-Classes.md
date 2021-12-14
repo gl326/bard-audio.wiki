@@ -6,6 +6,10 @@ A 'playstack' is a way of controlling a global audio state. We use these to run 
 ## [class_audio_tween](https://github.com/gl326/bard-audio/wiki/class_audio_tween)
 This is a fairly robust class for creating tweens. It can actually be used with literally any object or struct variables. 
 
+
+***
+
+
 These classes also exist and could be extended, but I don't want to document them thoroughly. Feel free to look at the code.
 
 ## `class_audio_player`
