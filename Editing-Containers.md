@@ -1,10 +1,16 @@
 [[/images/main.PNG]]
-The large panel in the center displays the contents of the container.
-* **DOUBLE-CLICK** a container in the list to open it for editing.
-
-And, if the container you're editing is NOT imported directly from your project you can also:
+The large panel in the center displays the contents of the container. If the container you're editing is NOT imported directly from your project you can:
 * **Click and drag** any item to change their order
 * **DELETE+CLICK** to delete an item from the list
+
+***
+
+There are 3 types of containers, which do different things with their content when they're played.
+## > Choice Containers
+## > HLT (Head-Loop-Tail) Containers
+## > Multi Containers
+
+***
 
 Here are all the other key fields, from top to bottom, left to right:
 * **BUS:** Type in the name of a bus to assign the container to that bus. If the name is a valid bus, a checkmark appears. Busses are created in the “bus” tab, and basically they’re a way to group sounds up for mixing. For example, you might want to group all your “sfx” into one bus, and all of your “ambiance” into a different bus, and then define broadly that ambiances are turned down a bit and sounds are turned up a bit. There’s a hierarchy to it, so “sfx” can have sub-busses like “footsteps” and “voices” and “UI,” and if you make changes to the parent “sfx” bus everything on the child busses will update accordingly. This is getting a bit long. Talk to me in the “bus” section.
@@ -17,7 +23,7 @@ Here are all the other key fields, from top to bottom, left to right:
 
 * **DELETE:** Works only on non-imported containers. Deletes it!
 
-* **CHOICE, HLT and MULTI:** This sets the type of your container. I’ll cover each in a separate section.
+* **CHOICE, HLT and MULTI:** This sets the type of your container. See above for info on those.
 
 * **Gain slider:** Adjust the volume of the sound. GAME MAKER CAN’T MAKE YOUR AUDIO ASSET ANY LOUDER THAN WHAT IT WAS IMPORTED AS, SO IT’S GENERALLY BEST TO IMPORT LOUD ASSETS AND TURN THEM DOWN IN THE EDITOR. But you can turn them up here to offset something else that might be turning it down, like a parent container or a bus.
 
