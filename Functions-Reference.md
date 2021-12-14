@@ -33,7 +33,7 @@ This returns how many items are currently in the loading queue. If nothing is cu
 Run this in a Draw GUI event to display information on the state of the audio system including currently playing sounds, their input volumes, emitter positions, beat timing, etc.
 
 # Music/Ambience State
-These functions are for playing, getting data from, and updating global audio state and sounds, ie. music and ambiences. You do not need to use these if you would rather have your music and ambience state controlled your own way. They are essentially just interfaces for **class_audio_playstack()** instances called **global.music_system** and **global.ambience_system**. For the audio assets themselves you will need to provide string names of containers which you previously defined in the Audio Editor.
+These functions are for playing, getting data from, and updating global audio state and sounds, ie. music and ambiences. You do not need to use these if you would rather have your music and ambience state controlled your own way. They are essentially just interfaces for [**class_audio_playstack()**](https://github.com/gl326/bard-audio/wiki/class_audio_playstack) instances called **global.music_system** and **global.ambience_system**. For the audio assets themselves you will need to provide string names of containers which you previously defined in the Audio Editor.
 
 ## `music_set(_container_name, tier=0, fadeOutTime=2, playbackGap=0, leaveOldPaused=false)`
 This sets the currently playing background music to the specified container. The "tier" can be any integer value 0 or greater (generally 0 - 3). In place of the container name, you can say **0** to mean "silent" or **-1** to mean "empty/no instruction." 
@@ -89,7 +89,7 @@ Like above, but will return TRUE only if the new beat also started off a new mea
 This returns the length of 1 beat in milliseconds. It can be used to time visual effects; for example, **`draw_circle(x,y,10+(5 * sin(pi * current_time/beatMS())),true)`** would draw a circle that expands and retracts in time with the current background music.
 
 # Containers
-These functions are for playing and managing containers which you've defined in the Audio Editor. These are probably the functions you'll be making the most use of, for playing any conceivable sound in your game.
+These functions are for playing and managing containers which you've defined in the Audio Editor. These are probably the functions you'll be making the most use of, for playing any conceivable sound in your game. [Learn more about containers here.](https://github.com/gl326/bard-audio/wiki/Editing-Containers)
 ## `container_play( containerName)`
 Plays the named container. The name should be provided as a string (ie. "music_area_1") and would be the name of a container you previously defined in the Audio Editor. This returns an integer ID for the sound you just played, which you can use to manipulate the playing audio instance.
 
