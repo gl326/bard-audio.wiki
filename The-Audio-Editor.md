@@ -9,7 +9,7 @@ If you prefer to learn visually, here is an old video showcasing some features o
 * **CTRL+X** to load forward, like a “redo.” 
 * **ALT+C** changes the color palette to a “dark” theme.
 
-![](https://www.dropbox.com/s/4znvbzr7ixokf86/main.PNG?dl=0)
+
 
 On the left is a list of containers, mostly loaded from the GameMaker project. The “lock” symbol next to them indicates that they are pulled from your project, so they can’t be moved, deleted or renamed from inside the audio editor.
 
