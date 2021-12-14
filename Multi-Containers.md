@@ -1,9 +1,9 @@
-[[/images/container-multi.png]]
 Multi containers **play all of their contents simultaneously.** We typically use these for layered sounds like ambiances or songs with instruments that come in and out.
 
+[[/images/container-multi.png]]
 By default, all items play at the same time at the same volume. But by toggling on **BLEND**, you can add logic to change how different layers blend into one another.
 
-99% of the time, your blend will be driven by a Parameter. Drag and drop your chosen parameter into the **AMT** box to attach it to the blend, then click **EDIT BLEND** to edit how the container changes based on the parameter.
+99% of the time, your blend will be driven by a [Parameter](https://github.com/gl326/bard-audio/wiki/Editing-Parameters). Drag and drop your chosen parameter into the **AMT** box to attach it to the blend, then click **EDIT BLEND** to edit how the container changes based on the parameter.
 
 [[/images/container-multi-blend.PNG]]
 
