@@ -5,11 +5,13 @@
 ### Designing Audio
 
 [The Audio Editor](https://github.com/gl326/bard-audio/wiki/The-Audio-Editor)
-> [Main Browser](https://github.com/gl326/bard-audio/wiki/Main-Browser)
+* [Main Browser](https://github.com/gl326/bard-audio/wiki/Main-Browser)
 
-> [Containers](https://github.com/gl326/bard-audio/wiki/Editing-Containers)
+* [Containers](https://github.com/gl326/bard-audio/wiki/Editing-Containers)
 
-> [Video Showcase](https://www.youtube.com/watch?v=AybTLKScpT0)
+>* [Choice](https://github.com/gl326/bard-audio/wiki/Choice-Containers)
+
+* [Video Showcase](https://www.youtube.com/watch?v=AybTLKScpT0)
 
 ### Implementing Audio
 
