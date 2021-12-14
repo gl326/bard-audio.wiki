@@ -6,5 +6,15 @@ There are a few key scripts you'll want to make use of to hook this system into 
 
 Once you are set with that, you should try running your game and have it start in the new 'rmAudioEditor' room that's in your project. This room is the visual editor and will get you to provide your project location to it, then load in all your audio assets and be ready to start designing effects.
 
-## How can I incorporate this into my existing project?
-This can be imported into any GameMaker project. BUT, it is not written to be a simple translation from native GameMaker audio calls to this. Rather than working directly with audio assets, this engine mostly works with the audio _folders_ in your project as a way of constructing events out of multiple audio assets. And because it's designed to be used in collaboration with a sound designer, a lot of effects are expected to be designed using the visual editor, rather than defined in code. It will not break any existing functionality in your project, but keep in mind that this generally represents an alternative workflow from usual GameMaker.
+## Understanding 'Containers'
+Rather than working directly with audio assets, this engine mostly works with audio _folders_ as a way of constructing events out of multiple audio assets. These are built directly from folders inside your Game Maker project, or loaded from external ones. We call these "folders with logic" **containers.** The terminology is borrowed from software with FMOD and Wwise and might be familiar to an experienced sound designer. On the programming side, working with containers means you'll be using string names to identify audio events, rather than audio asset ids. Most logic and effects are meant to be designed in the Audio Editor, so that the actual programming tends to be very simple. An audio designer can create an audio event that fades in and out, or goes to a random pitch, or plays a sequence of sounds, or any combination of the above or more, and regardless of what the audio design is, the programmer simply needs to call container_play() to make it all happen.
+
+## General Workflow
+Using this engine, the process for making audio in Wandersong and Chicory went like this.
+1. Em, the sound designer created audio assets using a DAW (her preference was Reaper). 
+2. She imported audio into the GameMaker project, organizing it into neat folders and naming the folders in a pleasant way with unique names for each one.
+3. She ran the game and used the audio editor to define logic for the audio she added. She could define if it was looping, continuous, random, etc. She could create parameters for the audio and hand-craft how the pitch and volume for different sounds would change based on those parameters.
+4. She’d send me a list of new containers that she’d created that needed to play in-game.
+5. I would add commands to play the new containers in the relevant place in code.
+
+We set it up such that if Em wanted to make changes to the audio design, she’d change the room order in the project so that the game opened to rmAudioEditor when you compiled it. She’d make and test changes in there. When implementing her audio, I’d change the room order so rmAudioEditor was tucked away somewhere unreachable, and just test and play the game as if it didn’t exist.
