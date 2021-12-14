@@ -2,11 +2,11 @@
 
 [Setting Up](https://github.com/gl326/bard-audio/wiki/Setting-Up)
 
-Designing Audio:
+### Designing Audio
 
 [The Audio Editor](https://github.com/gl326/bard-audio/wiki/The-Audio-Editor)
 
-Implementing Audio:
+### Implementing Audio
 
 [Functions Reference](https://github.com/gl326/bard-audio/wiki/Functions-Reference)
 
