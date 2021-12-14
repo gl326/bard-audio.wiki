@@ -6,6 +6,7 @@
 
 [The Audio Editor](https://github.com/gl326/bard-audio/wiki/The-Audio-Editor)
 > [Main Browser](https://github.com/gl326/bard-audio/wiki/Main-Browser)
+> [Video Showcase](https://www.youtube.com/watch?v=AybTLKScpT0)
 
 ### Implementing Audio
 
