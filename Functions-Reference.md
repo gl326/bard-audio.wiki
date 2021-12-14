@@ -33,7 +33,7 @@ This returns how many items are currently in the loading queue. If nothing is cu
 Run this in a Draw GUI event to display information on the state of the audio system including currently playing sounds, their input volumes, emitter positions, beat timing, etc.
 
 # Music/Ambience State
-These functions are for playing, getting data from, and updating global audio state and sounds, ie. music and ambiences. You do not need to use these if you would rather have your music and ambience state controlled your own way. They are essentially just interfaces for **class_audio_playstack()** instances called **global.music_system** and **global.ambience_system**. For the audio assets themselves you will need to provide string names of containers which you previously defined in the Audio Editor.
+These functions are for playing, getting data from, and updating global audio state and sounds, ie. music and ambiences. You do not need to use these if you would rather have your music and ambience state controlled your own way. They are essentially just interfaces for [**class_audio_playstack()**](https://github.com/gl326/bard-audio/wiki/class_audio_playstack) instances called **global.music_system** and **global.ambience_system**. For the audio assets themselves you will need to provide string names of containers which you previously defined in the Audio Editor.
 
 ## `music_set(_container_name, tier=0, fadeOutTime=2, playbackGap=0, leaveOldPaused=false)`
 This sets the currently playing background music to the specified container. The "tier" can be any integer value 0 or greater (generally 0 - 3). In place of the container name, you can say **0** to mean "silent" or **-1** to mean "empty/no instruction." 
@@ -89,7 +89,7 @@ Like above, but will return TRUE only if the new beat also started off a new mea
 This returns the length of 1 beat in milliseconds. It can be used to time visual effects; for example, **`draw_circle(x,y,10+(5 * sin(pi * current_time/beatMS())),true)`** would draw a circle that expands and retracts in time with the current background music.
 
 # Containers
-These functions are for playing and managing containers which you've defined in the Audio Editor. These are probably the functions you'll be making the most use of, for playing any conceivable sound in your game.
+These functions are for playing and managing containers which you've defined in the Audio Editor. These are probably the functions you'll be making the most use of, for playing any conceivable sound in your game. [Learn more about containers here.](https://github.com/gl326/bard-audio/wiki/Editing-Containers)
 ## `container_play( containerName)`
 Plays the named container. The name should be provided as a string (ie. "music_area_1") and would be the name of a container you previously defined in the Audio Editor. This returns an integer ID for the sound you just played, which you can use to manipulate the playing audio instance.
 
@@ -148,7 +148,7 @@ Sets the current playtime for all audio instance in the named container to the p
 This goes through all the audio layers in the named container and sets them all to be at the same play position if they are sufficiently out of sync. This is a hack to correct music layers which can drift out of sync after a very long time. At one point Game Maker implemented audio_sync_groups to correct issues with this, but sync_groups have had their own issues int he past so by default we don't make use of them. If you are experiencing audio drift, you can try running this function every few minutes to correct it.
 
 ## `container_set_volume(container,volume)`
-Sets the volume of the container. Volume is generally a number from 0-1, 1 being (full volume) and 0 being (fully silent). It is not possible to make an audio asset louder than whatever its imported gain is, but if the container is turned down by being on an audio bus, then you could turn it back up by setting its volume to some value over 1. This function and the following ones generally exist fr creating fade effects and shouldn't really be used for mixing audio or adjusting it based on user settings, because this ignores the audio's relationship to other sounds in the mix.
+Sets the volume of the container. Volume is generally a number from 0-1, 1 being (full volume) and 0 being (fully silent). It is not possible to make an audio asset louder than whatever its imported gain is, but if the container is turned down by being on an [audio bus](https://github.com/gl326/bard-audio/wiki/Editing-Busses), then you could turn it back up by setting its volume to some value over 1. This function and the following ones generally exist fr creating fade effects and shouldn't really be used for mixing audio or adjusting it based on user settings, because this ignores the audio's relationship to other sounds in the mix.
 
 ## `container_fade(container,newVolume,time=2,curve=1)`
 Fades the names container to the new volume (generally 0-1) over an amount of time. This creates a temporary audio_tween, and [you can learn more about their curve values here](https://github.com/gl326/bard-audio/wiki/class_audio_tween#about-curve).
@@ -197,7 +197,7 @@ Returns the current unique state (0 - 100) for the parameter for the given conta
 This 'animates' the named parameter's value to the new value over a set amount of time, in seconds. This creates a temporary audio_tween, and [you can learn more about their curve values here](https://github.com/gl326/bard-audio/wiki/class_audio_tween#about-curve).
 
 # Busses
-These functions are for getting and changing the volume of busses during gameplay. Busses can be defined in the Audio Editor.
+These functions are for getting and changing the volume of busses during gameplay. [Busses can be defined in the Audio Editor.](https://github.com/gl326/bard-audio/wiki/Editing-Busses)
 
 ## `bus_gain(bus_name)`
 Returns the current gain setting of the named bus. This value will generally range from 0 (full volume) to -1 (fully turned off). Note that this is not necessarily what the 'effective' gain of this bus is when audio is played from it, since busses inherit the volume of parent busses. 

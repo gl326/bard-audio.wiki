@@ -19,5 +19,9 @@ You can refresh all imported assets anytime by pressing the "RELOAD" button in [
 
 ## > [Editing Containers](https://github.com/gl326/bard-audio/wiki/Editing-Containers)
 
+## > [Editing Parameters](https://github.com/gl326/bard-audio/wiki/Editing-Parameters)
+
+## > [Editing Busses](https://github.com/gl326/bard-audio/wiki/Editing-Busses)
+
 ## > [Video Showcase](https://www.youtube.com/watch?v=AybTLKScpT0)
 The video is a few years old, but it is still mostly accurate.
