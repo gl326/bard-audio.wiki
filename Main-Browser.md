@@ -2,11 +2,11 @@
 
 This is the main panel for locating assets in your project. There are 3 main tabs for CONTAINERS, PARAMS and BUSSES which let your browse each of those assets. There’s a search bar that will let you search for assets by name.
 
-**ABC** is a toggle to sort the containers alphabetically, which is useful for searching, but by default they display in the same order they appear in your project. 
+* **ABC** is a toggle to sort the containers alphabetically, which is useful for searching, but by default they display in the same order they appear in your project. 
 
-**NewContainer** creates a new container and adds it to the list. There's an equivalent button for **NewParam** or **NewBus** as well depending on which tab you're browsing.
+* **NewContainer** creates a new container and adds it to the list. There's an equivalent button for **NewParam** or **NewBus** as well depending on which tab you're browsing.
 
-**RELOAD** Will refresh all your containers which are imported from your GameMaker project. Do this manually anytime you update the contents of your project.
+* **RELOAD** Will refresh all your containers which are imported from your GameMaker project. Do this manually anytime you update the contents of your project.
 
 
 ***
