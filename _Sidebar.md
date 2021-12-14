@@ -1,6 +1,10 @@
 [Home](https://github.com/gl326/bard-audio/wiki)
-***
+
 [Setting Up](https://github.com/gl326/bard-audio/wiki/Setting-Up)
+
+***
+
+[The Audio Editor](https://github.com/gl326/bard-audio/wiki/The-Audio-Editor)
 
 ***
 
