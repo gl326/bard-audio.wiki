@@ -7,7 +7,11 @@
 [The Audio Editor](https://github.com/gl326/bard-audio/wiki/The-Audio-Editor)
 * [Main Browser](https://github.com/gl326/bard-audio/wiki/Main-Browser)
 
-* [Containers](https://github.com/gl326/bard-audio/wiki/Editing-Containers)
+* [Containers](https://github.com/gl326/bard-audio/wiki/Editing-Containers)\
+
+* [Parameters](https://github.com/gl326/bard-audio/wiki/Editing-Parameters)
+
+* [Busses](https://github.com/gl326/bard-audio/wiki/Editing-Busses)
 
 * [Video Showcase](https://www.youtube.com/watch?v=AybTLKScpT0)
 
