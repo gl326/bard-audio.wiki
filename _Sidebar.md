@@ -5,6 +5,7 @@
 ### Designing Audio
 
 [The Audio Editor](https://github.com/gl326/bard-audio/wiki/The-Audio-Editor)
+> [Main Browser](https://github.com/gl326/bard-audio/wiki/Main-Browser)
 
 ### Implementing Audio
 
