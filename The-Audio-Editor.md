@@ -1,5 +1,7 @@
 If you prefer to learn visually, here is an old video showcasing some features of the audio editor and how we use it. The video is a few years old, but it is still mostly accurate. https://www.youtube.com/watch?v=AybTLKScpT0
 
+[[/images/main.png|the editor]]
+
 ***
 
 * **SPACE** can be used to play/stop the currently open sound or container. 
