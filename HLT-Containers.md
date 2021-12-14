@@ -1,6 +1,6 @@
-[[/images/container-hlt.png]]
-
 Head-loop-tail containers are for fancy **LOOPING sounds**. They can contain 1, 2 or 3 items. If there’s only 1 item, that one is automatically set to be looping. If there’s at least 2 items, the first item is a “head” and the second one is a “loop.” They play at the same time when you play the sound, but the “head” sound is allowed to end while the “loop” sound continues on. We would use this for music, for example to have an intro that played once and then a looping section that followed it. If you have 3 sounds, the last one is a “tail” that plays once when you STOP the sound. We would use this to make an outtro to music that was ending. 
+
+[[/images/container-hlt.png]]
 
 * **LpDelayIn:** Sets a delay, in SECONDS, for the loop to start after the head. 
 
