@@ -5,7 +5,7 @@ Choice containers **play one item at a time.** By default, when you play a choic
 
 * **SEQUENCE:** when enabled, this container doesn’t shuffle the order of its elements. This is useful if you want to play one container over and over again, but each time it plays a more intense sound, or plays the next note in a musical sequence. In Wandersong sometimes we would set it up so that your footstep sounds played a sequence, so that it felt like there was a musical pattern in your footsteps.
 
-* **CHOOSER:** Lets you manually set which sound is chosen to play, typically with a Parameter. Drag and drop a parameter into this box to attach it. This way you can use the game state to change what sound plays, rather than it being random. Parameters can have a value between 0 and 100… 0 means the first sound plays, 100 means the last sound plays, 50 means the middle one, etc. 
+* **CHOOSER:** Lets you manually set which sound is chosen to play, typically with a [Parameter](https://github.com/gl326/bard-audio/wiki/Editing-Parameters). Drag and drop a parameter into this box to attach it. This way you can use the game state to change what sound plays, rather than it being random. Parameters can have a value between 0 and 100… 0 means the first sound plays, 100 means the last sound plays, 50 means the middle one, etc. 
 
 * **Spec min and spec max:** are generally for “spec” sounds, which are sounds that play occasionally. They set a minimum and maximum time that the sound will repeat within if it’s set to ONGOING. So for example you could have a bunch of bird calls, and use these settings to say a bird call plays every 5 to 10 seconds. 
 
