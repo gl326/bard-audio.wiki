@@ -6,9 +6,9 @@ The large panel in the center displays the contents of the container. If the con
 ***
 
 There are 3 types of containers, which do different things with their content when they're played.
-## > [Choice Containers](https://github.com/gl326/bard-audio/wiki/Choice-Containers)
+## > [Choice (Single/Random) Containers](https://github.com/gl326/bard-audio/wiki/Choice-Containers)
 ## > [HLT (Head-Loop-Tail) Containers](https://github.com/gl326/bard-audio/wiki/HLT-Containers)
-## > [Multi Containers](https://github.com/gl326/bard-audio/wiki/Multi-Containers)
+## > [Multi (Blend) Containers](https://github.com/gl326/bard-audio/wiki/Multi-Containers)
 
 ***
 
