@@ -1,14 +1,15 @@
-[[/images/main.PNG]]
-The large panel in the center displays the contents of the container. If the container you're editing is NOT imported directly from your project you can:
-* **Click and drag** any item to change their order
-* **DELETE+CLICK** to delete an item from the list
-
-***
+Containers are **folders of audio assets, with logic.** They can produce a wide variety of effects when they are played.
 
 There are 3 types of containers, which do different things with their content when they're played.
 ## > [Choice (Single/Random) Containers](https://github.com/gl326/bard-audio/wiki/Choice-Containers)
 ## > [HLT (Head-Loop-Tail) Containers](https://github.com/gl326/bard-audio/wiki/HLT-Containers)
 ## > [Multi (Blend) Containers](https://github.com/gl326/bard-audio/wiki/Multi-Containers)
+
+[[/images/main.PNG]]
+
+The large panel in the center displays the contents of the container. If the container you're editing is NOT imported directly from your project you can:
+* **Click and drag** any item to change their order
+* **DELETE+CLICK** to delete an item from the list
 
 ***
 
