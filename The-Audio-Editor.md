@@ -1,6 +1,3 @@
-## > [Here is a video showcasing some features of the audio editor and how we use it.](https://www.youtube.com/watch?v=AybTLKScpT0)
-The video is a few years old, but it is still mostly accurate.
-
 ## Importing Audio Assets
 
 ## Basic Controls
@@ -12,3 +9,8 @@ The video is a few years old, but it is still mostly accurate.
 * **ALT+C** changes the color palette to a “dark” theme.
 
 ***
+
+## > [The Main Browser](https://github.com/gl326/bard-audio/wiki/Main-Browser)
+
+## > [Video Showcase](https://www.youtube.com/watch?v=AybTLKScpT0)
+The video is a few years old, but it is still mostly accurate.
