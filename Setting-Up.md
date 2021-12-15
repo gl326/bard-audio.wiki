@@ -2,7 +2,9 @@
 Visit the [Releases](https://github.com/gl326/bard-audio/releases) tab and download the provided .yymp file. Then, in GameMaker Studio 2, load up your project > click on "Tools" on the main toolbar > Select "Import Local Package" from the drop-down menu > then import everything from the Bard Audio local package.
 
 ## Hooking Stuff Up
-Look through the script called `bard_audio_system` to see some of the main options you can toggle. You'll probably want to set some things differently to suit your project.
+Look through the script called `bard_audio_system` to see some of the main options you can toggle. You'll probably want to set some things differently to suit your project. You'll also need to make sure you have the file sandbox DISABLED inside GameMaker so that the editor has access to your project folders. You can find that setting in "Game Options."
+
+[[images/sandbox.PNG]]
 
 There are a few key scripts you'll want to actually implement to hook this system into the flow of your game. Check out the List of [System functions](https://github.com/gl326/bard-audio/wiki/Functions-Reference#System) here. There is a persistent global object called **objAudioDemo** included in the project which implements all these functions to a very basic extent, but you might want to hook them up somewhere that makes sense for you.
 
