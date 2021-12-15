@@ -5,6 +5,8 @@ Please be aware especially of **how you name your folders.** The editor saves yo
 
 You can refresh all imported assets anytime by pressing the "RELOAD" button in [the main browser](https://github.com/gl326/bard-audio/wiki/Main-Browser).
 
+There are also some [additional considerations if you want to use external audio assets](https://github.com/gl326/bard-audio/wiki/Using-External-Audio-Assets).
+
 ## Basic Controls
 * **SPACE** can be used to play/stop the currently open sound or container. 
 * **CTRL+ENTER** exits the audio editor and jumps into your game. Use the same command to return to the editor from gameplay. 
