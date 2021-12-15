@@ -1,6 +1,6 @@
-Containers are **folders of audio assets, with logic.** They can produce a wide variety of effects when they are played.
+Containers are **folders of audio assets, with logic.** 
 
-There are 3 types of containers, which do different things with their content when they're played.
+There are 3 main types of containers, which each do different things with their content when they're played.
 ## > [Choice (Single/Random) Containers](https://github.com/gl326/bard-audio/wiki/Choice-Containers)
 ## > [HLT (Head-Loop-Tail) Containers](https://github.com/gl326/bard-audio/wiki/HLT-Containers)
 ## > [Multi (Blend) Containers](https://github.com/gl326/bard-audio/wiki/Multi-Containers)

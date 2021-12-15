@@ -196,6 +196,12 @@ Returns the current unique state (0 - 100) for the parameter for the given conta
 ## `audio_param_tween(parameter, tweenTo, timeInSeconds=1, curve=1)`
 This 'animates' the named parameter's value to the new value over a set amount of time, in seconds. This creates a temporary audio_tween, and [you can learn more about their curve values here](https://github.com/gl326/bard-audio/wiki/class_audio_tween#about-curve).
 
+## `audio_param_reset(parameter)`
+Resets the named parameter to whatever value you set as its default in the Audio Editor.
+
+## `audio_param_reset_all()`
+Resets all parameters to whatever value you set as their default in the Audio Editor.
+
 # Busses
 These functions are for getting and changing the volume of busses during gameplay. [Busses can be defined in the Audio Editor.](https://github.com/gl326/bard-audio/wiki/Editing-Busses)
 
