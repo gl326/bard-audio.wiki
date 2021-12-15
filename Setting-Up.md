@@ -4,7 +4,7 @@ Visit the [Releases](https://github.com/gl326/bard-audio/releases) tab and downl
 ## Hooking Stuff Up
 Look through the script called `bard_audio_system` to see some of the main options you can toggle. You'll probably want to set some things differently to suit your project.
 
-There are a few key scripts you'll want to actually implement to hook this system into the flow of your game. Check out the List of [System functions](https://github.com/gl326/bard-audio/wiki/Functions-Reference#System) here. There is a persistent global object called objAudio included in the project which implements all these functions to a very basic extent, but you might want to hook them up somewhere that makes sense for you.
+There are a few key scripts you'll want to actually implement to hook this system into the flow of your game. Check out the List of [System functions](https://github.com/gl326/bard-audio/wiki/Functions-Reference#System) here. There is a persistent global object called **objAudioDemo** included in the project which implements all these functions to a very basic extent, but you might want to hook them up somewhere that makes sense for you.
 
 Once you are set with that, you should try running your game and have it start in the new 'rmAudioEditor' room that's in your project. This room is the visual editor and will get you to provide your project location to it, then load in all your audio assets and be ready to start designing effects.
 
