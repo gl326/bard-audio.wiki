@@ -1,4 +1,5 @@
-# Bard Audio
+[[/images/logo.png|Bard Audio]]
+_(logo by Graham Hamilton)_
 
 A collection of resources for creating great-sounding games in Game Maker Studio 2. It has a visual editor for sound designers to combine audio assets into complex sound/musical effects, as well as tools for playing, managing, and loading that audio during the game's runtime. These resources were created to be used with my projects _Wandersong_ and _Chicory_, and now are improved and ported to work GameMaker 2.3+.
 
