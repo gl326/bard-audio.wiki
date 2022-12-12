@@ -1,3 +1,5 @@
+Effects were added in an update on December 12, 2022.
+
 With an effects panel, you can enable special audio effects like reverb, delay, distortion, and more. [Game Maker has official docs on their audio effects which you can see here!](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Asset_Management/Audio/Audio_Effects/Audio_Effects.htm) 
 
 In the Bard audio editor, effects can be attached to **containers** or to **busses.** When attached to a container, those effects will apply to just that sound event whenever it's triggered. But when they're attached to a bus, they'll apply to every sound that plays through that bus and its children, too. For example, you could create a special reverb/echo effect for when the player is inside caves, and if that effect is attached to the sound effects bus, then when it's enabled all the game sounds would have that echo applied in real time. Pretty neat, right?!?!
