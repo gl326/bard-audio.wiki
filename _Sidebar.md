@@ -13,6 +13,8 @@
 
 * [Busses](https://github.com/gl326/bard-audio/wiki/Editing-Busses)
 
+* [Effects](https://github.com/gl326/bard-audio/wiki/Editing-Effects)
+
 * [Video Showcase](https://www.youtube.com/watch?v=AybTLKScpT0)
 
 ### Implementing Audio
