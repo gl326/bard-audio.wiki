@@ -178,6 +178,37 @@ This function begins an asynchronous process, and will unload audio groups/exter
 ## `container_is_loaded(container,recursive = true)`
 Returns FALSE if any audio assets inside the container need to be loaded, otherwise it returns TRUE. If recursive is set to true (by default, it is) then all assets in all child containers are also checked. 
 
+## `container_set_effect(container_name,effect_name,enabled=true)`
+This function lets you enable or disable a named effect on a named container. The effect should be one that was previously defined in the audio editor.
+container_name = the name of the container (string).
+effect_name = the name of the effect (string). If you have multiple effects defined with the same name on the same container, they'll all turn on or off together - this is intentional, letting you apply multiple effects at once.
+enabled = whether the effect is turning ON or OFF (a boolean, default is true)
+
+## `container_set_custom_effect(container_name,effect_struct,enabled=true)`
+This function lets you apply a custom-made audio effect struct to the named container. ([Learn about audio effects here](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Asset_Management/Audio/Audio_Effects/Audio_Effects.htm)).
+"enabled" should be true to turn the effect ON and false to turn the effect OFF. (By default it is set to true).
+Here's an example:
+
+	custom_effect = audio_effect_create(AudioEffectType.Reverb1);	
+
+	custom_effect.size = .5;
+
+	custom_effect.damp = .5;
+
+	custom_effect.mix = 1;
+	container_set_custom_effect("bgm_1",custom_effect,true);
+
+
+
+## `container_clear_effects(container_name)`
+This removes all effects from the named bus.
+
+## `container_effect_state(container_name,effect_name)`
+Given the name of a container and the name of an effect attached to that container, this returns TRUE if that effect is enabled and FALSE if it is not.
+
+## `container_audio_effect_state(container_name,effect_struct)`
+Given the name of a container and any audio_effect struct, this returns TRUE if that effect is enabled on that container and FALSE if it is not.
+
 # Parameters
 These functions can be used to update audio parameters during gameplay. Audio parameters would have been previously defined in the Audio Editor. After any parameter changes state, any attached containers will update their sounds during the next bard_audio_update().
 
@@ -219,3 +250,36 @@ This resets the named bus to its default gain value. Ie, if music is typically s
 
 ## `bus_reset_all()`
 Resets all busses to their default values. This is slightly inefficient since it recalculates the active volume on every bus. This function exists mainly for debug purposes / entering the audio editor.
+
+## `bus_set_effect(bus_name,effect_name,enabled=true,recursive=true)`
+This function lets you enable or disable a named effect on a named bus. The effect should be one that was previously defined in the audio editor.
+bus_name = the name of the bus (string).
+effect_name = the name of the effect (string). If you have multiple effects defined with the same name on the same bus, they'll all turn on or off together - this is intentional, letting you apply multiple effects at once.
+enabled = whether the effect is turning ON or OFF (a boolean, default is true)
+recursive = whether to apply the effect to all child busses as well (a boolean, default is true)
+
+## `bus_set_custom_effect(bus_name,effect_struct,enabled=true,recursive=true)`
+This function lets you apply a custom-made audio effect struct to the named bus. ([Learn about audio effects here](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Asset_Management/Audio/Audio_Effects/Audio_Effects.htm)).
+"enabled" should be true to turn the effect ON and false to turn the effect OFF. (By default it is set to true).
+When "recursive" is true, all child busses also take on the named audio effect. (By default is is set to true).
+Here's an example:
+
+	custom_effect = audio_effect_create(AudioEffectType.Reverb1);	
+
+	custom_effect.size = .5;
+
+	custom_effect.damp = .5;
+
+	custom_effect.mix = 1;
+	bus_set_custom_effect("master",custom_effect,true);
+
+
+
+## `bus_clear_effects(bus_name,recursive=true)`
+This removes all effects from the named bus.
+
+## `bus_effect_state(bus_name,effect_name)`
+Given the name of a bus and the name of an effect attached to that bus, this returns TRUE if that effect is enabled and FALSE if it is not.
+
+## `bus_audio_effect_state(bus_name,effect_struct)`
+Given the name of a bus and any audio_effect struct, this returns TRUE if that effect is enabled on that bus and FALSE if it is not.
