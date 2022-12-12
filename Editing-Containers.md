@@ -21,6 +21,8 @@ Here are all the other key fields, from top to bottom, left to right:
 
 * **TEST:** You can use the SPACEBAR to do this too. Plays the container. This simulates what it would sound like if you wrote `container_play([container name])` in your game code. Press it again while the container is playing to stop the container ie. `container_stop([container name])`.
 
+* **EFFECTS:** (Added 2022/12/12) - this opens up an Effects Panel and lets you add or edit effects on this container. [You can learn more about the Effects Panel here.](https://github.com/gl326/bard-audio/wiki/Editing-Effects)
+
 * **RENAME:** Works only on non-imported containers. Renames it!
 
 * **DELETE:** Works only on non-imported containers. Deletes it!
